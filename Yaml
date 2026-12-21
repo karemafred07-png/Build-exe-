@@ -1,0 +1,42 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compile and Create JAR
+        run: |
+          mkdir build
+          javac -d build Main.java
+          echo Main-Class: Main > manifest.txt
+          jar cfm App.jar manifest.txt -C build .
+
+      - name: Package as EXE
+        run: |
+          jpackage --input . --name PorogaramuYanjye --main-jar App.jar --main-class Main --type app-image --dest output
+
+      - name: Zip the EXE folder
+        run: |
+          Compress-Archive -Path output\PorogaramuYanjye -DestinationPath PorogaramuYanjye-Windows.zip
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PorogaramuYanjye-EXE
+          path: PorogaramuYanjye-Windows.zip
+          
