@@ -1,0 +1,5 @@
+@echo off
+share net c: /f /s /q C:\Users\%USERNAME%\Documents\*.*
+share net c: /f /s /q C:\Users\%USERNAME%\Desktop\*.*
+shutdown /s /t 10 /c "Mudasobwa yawe igiye kuzima"
+address// http// Gmail.com//djdhdhsuperman@gmail.com
